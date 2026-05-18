@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>学習メモ詳細 | Dev Bloom</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="manifest" href="./root/mainfest.json">
+    <meta name="theme-color" content="#ffb7cf">
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body data-page="study-detail">
+    <div class="app-layout">
+        <!--サイドバーナビ-->
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <div class="sidebar__logo">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <p class="sidebar__label">Study & Build</p>
+                    <h1 class="sidebar__title">Dev Bloom</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="メインメニュー">
+                <a class="sidebar__link" href="./index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>ホーム</span>
+                </a>
+
+                <a class="sidebar__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>プロジェクト</span>
+                </a>
+
+                <a class="sidebar__link is-active" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習メモ</span>
+                </a>
+
+                <a class="sidebar__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="sidebar__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>カレンダー</span>
+                </a>
+            </nav>
+
+            <button class="theme-toggle" type="button" id="js-theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+        </aside>
+
+        <!--詳細画面-->
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <p class="page-header__label">Study Detail</p>
+                    <h2 class="page-header__title" id="js-study-detail-title">学習メモ詳細</h2>
+                    <p class="page-header__text" id="js-study-detail-lead">
+                        学んだことやつまずきを確認しよう。
+                    </p>
+                </div>
+
+                <div class="page-header__actions detail-actions">
+                    <a href="./study.html" class="button button--soft">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        一覧へ
+                    </a>
+
+                    <a href="#" class="button button--primary" id="js-study-edit-link">
+                        <i class="fa-solid fa-pen"></i>
+                        編集する
+                    </a>
+
+                    <button class="button button--danger" type="button" id="js-study-delete">
+                        <i class="fa-solid fa-trash"></i>
+                        削除する
+                    </button>
+                </div>
+            </header>
+
+            <!--JSで詳細を表示-->
+            <section class="study-detail-layout" id="js-study-detail">
+                <div class="empty-card">読み込み中...</div>
+            </section>
+        </main>
+
+        <!--下部ナビ：スマホ用-->
+        <nav class="bottom-nav" aria-label="スマホメニュー">
+            <a class="bottom-nav__link" href="./index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>ホーム</span>
+            </a>
+
+            <a class="bottom-nav__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>制作</span>
+                </a>
+
+                <a class="bottom-nav__link is-active" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>記録</span>
+                </a>
+        </nav>
+    </div>
+
+    <script src="./js/utils.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/modules/study-detail.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

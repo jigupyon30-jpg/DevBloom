@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>設定 | Dev Bloom</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="manifest" href="./root/mainfest.json">
+    <meta name="theme-color" content="#ffb7cf">
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body data-page="settings">
+    <div class="app-layout">
+        <!--サイドバーナビ-->
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <div class="sidebar__logo">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <p class="sidebar__label">Study & Build</p>
+                    <h1 class="sidebar__title">Dev Bloom</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="メインメニュー">
+                <a class="sidebar__link" href="./index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>ホーム</span>
+                </a>
+
+                <a class="sidebar__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>プロジェクト</span>
+                </a>
+
+                <a class="sidebar__link" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習メモ</span>
+                </a>
+
+                <a class="sidebar__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="sidebar__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>カレンダー</span>
+                </a>
+
+                <a class="sidebar__link is-active" href="./settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>設定</span>
+                </a>
+            </nav>
+
+            <button class="theme-toggle" type="button" id="js-theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+        </aside>
+
+        <!--メイン-->
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <p class="page-header__label">Settings</p>
+                    <h2 class="page-header__title">設定</h2>
+                    <p class="page-header__text">
+                        データのバックアップや復元ができます。
+                    </p>
+                </div>
+            </header>
+
+            <section class="settings-page">
+                <article class="settings-card">
+                    <div class="settings-card__icon">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="settings-card__title">データを書き出す</h3>
+                        <p class="settings-card__text">プロジェクト、学習メモ、つまずきログ、タグをJSONファイルとして保存します。</p>
+                    </div>
+
+                    <button class="button button--primary" type="button" id="js-export-data">
+                        <i class="fa-solid fa-file-export"></i>
+                        エクスポート
+                    </button>
+                </article>
+
+                <article class="settings-card">
+                    <div class="settings-card__icon">
+                        <i class="fa-solid fa-upload"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="settings-card__title">データを読み込む</h3>
+                        <p class="settings-card__text">書き出したJSONファイルを読み込んで、データを復元します。</p>
+                    </div>
+
+                    <label class="button button--soft settings-file-button" for="js-import-file">
+                        <i class="fa-solid fa-file-import"></i>
+                        インポート
+                    </label>
+                    <input class="settings-file-input" id="js-import-file" type="file" accept="application/json,.json">
+                </article>
+
+                <article class="settings-card settings-card--danger">
+                    <div class="settings-card__icon">
+                        <i class="fa-solid fa-trash"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="settings-card__title">全データ削除</h3>
+                        <p class="settings-card__text">localStorageに保存されているDev Bloomのデータを削除します。</p>
+                    </div>
+
+                    <button class="button button--danger" type="button" id="js-clear-data">
+                        削除する
+                    </button>
+                </article>
+            </section>
+        </main>
+
+        <!--下部ナビ：スマホ用-->
+        <nav class="bottom-nav" aria-label="スマホメニュー">
+            <a class="bottom-nav__link" href="./index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>ホーム</span>
+            </a>
+
+            <a class="bottom-nav__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>制作</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>記録</span>
+                </a>
+
+                <a class="bottom-nav__link is-active" href="./settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>設定</span>
+                </a>
+        </nav>
+    </div>
+
+    <div class="toast" id="js-toast">完了しました ✨</div>
+
+    <script src="./js/utils.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/modules/settings.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

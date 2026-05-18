@@ -1,0 +1,336 @@
+@charset "utf-8";
+:root {
+  /* color：アプリ全体の色 */
+  --color-bg: #f7f7fa;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fbfbfd;
+
+  --color-text: #1d1d1f;
+  --color-muted: #8a8a93;
+  --color-border: #e8e8ee;
+
+  --color-primary: #ff8fb7;
+  --color-primary-dark: #f26f9f;
+  --color-primary-soft: #ffe6ef;
+
+  --color-lavender: #eee9ff;
+  --color-mint: #e8f8f3;
+  --color-cream: #fff4d8;
+
+  /* size：共通サイズ */
+  --sidebar-width: 260px;
+  --main-max-width: 1180px;
+
+  /* spacing：余白 */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* radius：角丸 */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* shadow：影 */
+  --shadow-card: 0 18px 40px rgba(31, 31, 35, 0.08);
+  --shadow-soft: 0 10px 28px rgba(31, 31, 35, 0.06);
+
+  /* font */
+  --font-base: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Yu Gothic",
+    "YuGothic", "Hiragino Sans", sans-serif;
+}
+
+/* dark mode */
+[data-theme="dark"] {
+  --color-bg: #17171a;
+  --color-surface: #232327;
+  --color-surface-soft: #2b2b31;
+
+  --color-text: #f5f5f7;
+  --color-muted: #9c9ca5;
+  --color-soft-text: #6f6f78;
+  --color-border: rgba(255,255,255,0.06);
+
+  --color-primary: #ffb7cf;
+  --color-primary-dark: #ffd3e2;
+  --color-primary-soft: rgba(255,183,207,0.12);
+
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+
+@media (max-width: 960px) {
+    .sidebar {
+        display: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px 12px 104px;
+    }
+    .page-header {
+        display: block;
+        margin-bottom: 18px;
+    }
+    .page-header__title {
+        font-size: 26px;
+    }
+    .page-header__actions {
+        margin-top: var(--space-md);
+    }
+    .hero-card {
+        min-height: auto;
+        display: block;
+        padding: var(--space-lg);
+        border-radius: 28px;
+        margin-top: 18px;
+    }
+    .hero-card__title {
+        font-size: 26px;
+    }
+    .hero-card__badge {
+        margin-top: var(--space-lg);
+    }
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .summary-card {
+        min-height: 128px;
+        padding: 18px;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .panel {
+        padding: 20px;
+    }
+    .study-grid {
+        grid-template-columns: 1fr;
+    }
+    .study-card {
+        min-height: 140px;
+    }
+    .bottom-nav {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+        padding: 6px;
+        border-radius: 28px;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow-card);
+        border: 1px solid rgba(232,232,238,0.8);
+    }
+    .bottom-nav__link {
+        min-width: 0;
+        min-height: 52px;
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        border-radius: 22px;
+        color: var(--color-muted);
+        font-size: 10px;
+        font-weight: 700;
+    }
+    .bottom-nav__link i {
+        font-size: 15px;
+    }
+    .bottom-nav__link.is-active {
+        color: var(--color-primary-dark);
+        background: var(--color-primary-soft);
+    }
+    .form-panel {
+        padding: 20px;
+        border-radius: 28px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .form-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .form-actions .button {
+        width: 100%;
+    }
+    .toast {
+        left: 20px;
+        right: 20px;
+        bottom: 92px;
+        text-align: center;
+    }
+    .detail-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .detail-actions .button {
+        width: 100%;
+    }
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .detail-hero {
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .detail-hero__top {
+        display: grid;
+        gap: 14px;
+    }
+    .detail-hero__title {
+        font-size: 26px;
+    }
+    .detail-meta-grid {
+        grid-template-columns: 1fr;
+    }
+    .detail-card {
+        padding: 20px;
+        border-radius: 28px;
+    }
+    .project-card-grid{
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .project-card {
+        padding: 20px;
+        border-radius: 28px;
+    }
+    .study-toolbar {
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+        border-radius: 28px;
+    }
+    .study-filter {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+    .study-filter__btn {
+        flex: 0 0 auto;
+    }
+    .study-card-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .study-note-card {
+        min-height: 230px;
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .study-note-card__title {
+        font-size: 19px;
+    }
+    .study-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .study-detail-hero {
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .study-detail-hero__top {
+        display: grid;
+        gap: 14px;
+    }
+    .study-detail-hero__title {
+        font-size: 26px;
+    }
+    .study-detail-meta {
+        grid-template-columns: 1fr;
+    }
+    .streak-card {
+        padding: 24px;
+        border-radius: 28px;
+    }
+    .streak-card__value {
+        font-size: 36px;
+    }
+    .streak-card__icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 24px;
+        font-size: 28px;
+    }
+    .calendar-panel {
+        padding: 20px;
+        border-radius: 28px;
+    }
+    .calendar-grid {
+        gap: 6px;
+    }
+    .calendar-day {
+        border-radius: 16px;
+        padding: 8px;
+        font-size: 13px;
+    }
+    .trouble-card-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .trouble-card {
+        min-height: 220px;
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .trouble-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .trouble-detail-hero {
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .trouble-detail-hero__top {
+        display: grid;
+        gap: 14px;
+    }
+    .trouble-detail-hero__title {
+        font-size: 26px;
+    }
+    .trouble-detail-meta {
+        grid-template-columns: 1fr;
+    }
+    .code-box {
+        font-size: 12px;
+        border-radius: 18px;
+    }
+    .chart-panel {
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .weekly-chart {
+        gap: 8px;
+    }
+    .chart-day__bar-wrap {
+        height: 120px;
+    }
+    .chart-day__label {
+        font-size: 11px;
+    }
+    .chart-day__count {
+        font-size: 12px;
+    }
+    .settings-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        border-radius: 28px;
+    }
+    .settings-card .button,
+    .settings-file-button {
+        width: 100%;
+    }
+}

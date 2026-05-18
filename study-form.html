@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>学習メモ追加 | Dev Bloom</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="manifest" href="./root/mainfest.json">
+    <meta name="theme-color" content="#ffb7cf">
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+
+<body data-page="study-form">
+    <div class="app-layout">
+        <!--サイドバーナビ-->
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <div class="sidebar__logo">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <p class="sidebar__label">Study & Build</p>
+                    <h1 class="sidebar__title">Dev Bloom</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="メインメニュー">
+                <a class="sidebar__link" href="./index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>ホーム</span>
+                </a>
+
+                <a class="sidebar__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>プロジェクト</span>
+                </a>
+
+                <a class="sidebar__link is-active" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習メモ</span>
+                </a>
+
+                <a class="sidebar__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="sidebar__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>カレンダー</span>
+                </a>
+            </nav>
+
+            <button class="theme-toggle" type="button" id="js-theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+        </aside>
+
+        <!--学習メモ追加画面-->
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <p class="page-header__label">Study Form</p>
+                    <h2 class="page-header__title">学習メモ追加</h2>
+                    <p class="page-header__text">
+                        学んだことや理解度を残しておこう。
+                    </p>
+                </div>
+
+                <div class="page-header__actions">
+                    <a href="./study.html" class="button button--soft">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        一覧へ
+                    </a>
+                </div>
+            </header>
+
+            <section class="form-panel">
+                <form class="study-form" id="js-study-form">
+                    <div class="form-grid">
+                        <!--プロジェクト名-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-title">学習タイトル</label>
+                            <input class="form-input" id="study-title" name="title" type="text" placeholder="例：JavaScriptのDOM操作" required>
+                        </div>
+
+                        <!--カテゴリ-->
+                        <div class="form-field">
+                            <label class="form-label" for="study-category">種類</label>
+                            <select class="form-input" id="study-category" name="category">
+                                <option value="HTML">HTML</option>
+                                <option value="CSS">CSS</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="Figma">Figma</option>
+                                <option value="Git">Git</option>
+                                <option value="その他">その他</option>
+                            </select>
+                        </div>
+
+                        <!--理解度-->
+                        <div class="form-field">
+                            <label class="form-label" for="study-level">理解度</label>
+                            <select class="form-input" id="study-level" name="level">
+                                <option value="まだ不安">まだ不安</option>
+                                <option value="少しわかる">少しわかる</option>
+                                <option value="使える">使える</option>
+                                <option value="説明できる">説明できる</option>
+                            </select>
+                        </div>
+
+                        <!--学んだこと-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-memo">学んだこと</label>
+                            <textarea class="form-textarea" id="study-memo" name="memo" rows="5" placeholder="理解したこと・覚えておきたいこと"></textarea>
+                        </div>
+
+                        <!--つまづいたこと-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-trouble">つまづいたこと</label>
+                            <textarea class="foem-textarea" id="study-trouble" name="trouble" rows="4" placeholder="困ったこと・エラー・理解できなかった部分"></textarea>
+                        </div>
+
+                        <!--タグ-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-tags">タグ</label>
+                            <input class="form-input" id="study-tags" name="tags" type="text" placeholder="JavaScript, localStorage, UI">
+
+                            <!--候補-->
+                            <div class="tag-suggestions" id="js-tag-suggestions">
+                                <!-- JS -->
+                            </div>
+                        </div>
+                        <!--解決方法-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-solution">
+                                解決方法
+                            </label>
+                            <textarea class="foem-textarea" id="study-solution" name="solution" rows="4" placeholder="どうやって解決したか"></textarea>
+                        </div>
+
+                        <!--参考URL-->
+                        <div class="form-field form-field--full">
+                            <label class="form-label" for="study-url">参考URL</label>
+                            <input class="form-input" id="study-url" name="referenceUrl" type="url" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="./index.html" class="button button--soft">キャンセル</a>
+                        <button class="button button--primary" type="submit">
+                            <i class="fa-solid fa-check"></i>
+                            保存する
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <!--下部ナビ：スマホ用-->
+        <nav class="bottom-nav" aria-label="スマホメニュー">
+            <a class="bottom-nav__link" href="./index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>ホーム</span>
+            </a>
+
+            <a class="bottom-nav__link" href="./projects.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>制作</span>
+                </a>
+
+                <a class="bottom-nav__link is-active" href="./study.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>学習</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./trouble.html">
+                    <i class="fa-solid fa-bug"></i>
+                    <span>つまづきログ</span>
+                </a>
+
+                <a class="bottom-nav__link" href="./calendar.html">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>記録</span>
+                </a>
+        </nav>
+    </div>
+
+    <!--保存完了表示-->
+    <div class="toast" id="js-toast">保存しました ✨</div>
+
+    <script src="./js/utils.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/modules/study-form.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
