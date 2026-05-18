@@ -2,7 +2,7 @@
     "name": "Dev Bloom",
     "short_name": "Dev Bloom",
     "description": "開発と学習を記録するアプリ",
-    "start_url": "../index.html",
+    "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#f7f7fa",
     "theme_color": "#ffb7cf",
