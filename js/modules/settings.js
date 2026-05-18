@@ -112,7 +112,7 @@ window.SettingsModule = {
                 this.showToast("インポートしました ✨");
 
                 setTimeout(() => {
-                    location.href = "../../index.html";
+                    location.href = "./index.html";
                 }, 700);
             } catch (error) {
                 console.error(error);
@@ -188,7 +188,7 @@ window.SettingsModule = {
         this.showToast("削除しました");
 
         setTimeout(() => {
-            location.href = "../../index.html";
+            location.href = "./index.html";
         }, 700);
     },
 

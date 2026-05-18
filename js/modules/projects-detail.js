@@ -37,7 +37,7 @@ window.ProjectDetailModule = {
 
         alert("削除しました");
 
-        location.href = "../../projects.html";
+        location.href = "./projects.html";
     },
 
     deleteProject(projectId) {
@@ -109,7 +109,7 @@ window.ProjectDetailModule = {
     updateEditLink() {
         if (!this.editLink) return;
 
-        this.editLink.href = `../../project-form.html?mode=edit&id=${encodeURIComponent(this.project.id)}`;
+        this.editLink.href = `./project-form.html?mode=edit&id=${encodeURIComponent(this.project.id)}`;
     },
 
     //ヒーロー部分のHTMLを作る
@@ -331,7 +331,7 @@ window.ProjectDetailModule = {
         this.container.innerHTML = `
             <div class="empty-card">
                 プロジェクト情報が見つかりませんでした。<br>
-                <a class="text-link" href="../../projects.html">プロジェクト一覧へ戻る</a>
+                <a class="text-link" href="./projects.html">プロジェクト一覧へ戻る</a>
             </div>
         `;
     },

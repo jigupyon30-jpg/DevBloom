@@ -47,7 +47,7 @@ window.TroubleFormModule = {
 
         if (!this.editTrouble) {
             alert("ログが見つかりませんでした");
-            location.href = "../../trouble.html";
+            location.href = "./trouble.html";
             return;
         }
 
@@ -144,7 +144,7 @@ window.TroubleFormModule = {
         this.showToast(this.mode === "edit" ? "更新しました✨" : "保存しました✨");
 
         setTimeout(() => {
-            location.href = "../../trouble.html";
+            location.href = "./trouble.html";
         }, 700);
     },
 

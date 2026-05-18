@@ -132,7 +132,7 @@ window.StudyModule = {
         const updatedAt = this.escape(study.updatedAt || "未設定");
 
         return `
-        <a class="study-note-card-link" href="../../study-detail.html?id=${id}">
+        <a class="study-note-card-link" href="./study-detail.html?id=${id}">
             <article class="study-note-card">
                 <div class="study-note-card__top">
                     <div class="study-note-card__icon">
@@ -190,7 +190,7 @@ window.StudyModule = {
         return `
             <div class="empty-card">
                 まだ学習メモがありません<br>
-                <a class="text-link" href="../../study-form.html">最初のメモを追加する</a>
+                <a class="text-link" href="./study-form.html">最初のメモを追加する</a>
             </div>
         `;
     },

@@ -46,7 +46,7 @@ window.ProjectFormModule = {
 
         if (!this.editProject) {
             alert("編集するプロジェクトが見つかりませんでした");
-            location.href = "../../projects.html";
+            location.href = "./projects.html";
             return;
         }
 

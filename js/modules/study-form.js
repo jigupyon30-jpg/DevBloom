@@ -47,7 +47,7 @@ window.StudyFormModule = {
 
         if (!this.editStudy) {
             alert("編集する学習メモが見つかりませんでした");
-            location.href = "../../study.html";
+            location.href = "./study.html";
             return;
         }
 
@@ -148,7 +148,7 @@ window.StudyFormModule = {
         this.showToast(this.mode === "edit" ? "更新しました✨" : "保存しました✨");
 
         setTimeout(() => {
-            location.href = "../../study.html";
+            location.href = "./study.html";
         }, 700);
     },
 

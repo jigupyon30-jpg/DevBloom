@@ -98,7 +98,7 @@ window.ProjectsModule = {
         const nextAction = this.escape(project.nextAction || "次にやることは未登録です。");
 
         return `
-            <a class="project-card-link" href="../../project-detail.html?id=${id}">
+            <a class="project-card-link" href="./project-detail.html?id=${id}">
                 <article class="project-card">
                     <div class="project-card__top">
                         <div class="project-card__icon">

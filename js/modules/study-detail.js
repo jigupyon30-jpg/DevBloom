@@ -81,7 +81,7 @@ window.StudyDetailModule = {
     updateEditLink() {
         if (!this.editLink) return;
 
-        this.editLink.href = `../../study-form.html?mode=edit&id=${encodeURIComponent(this.study.id)}`;
+        this.editLink.href = `./study-form.html?mode=edit&id=${encodeURIComponent(this.study.id)}`;
     },
 
     handleDelete() {
@@ -95,7 +95,7 @@ window.StudyDetailModule = {
 
         alert("削除しました");
 
-        location.href = "../../study.html";
+        location.href = "./study.html";
     },
 
     deleteStudy(studyId) {
@@ -302,7 +302,7 @@ window.StudyDetailModule = {
         this.container.innerHTML = `
             <div class="empty-card">
                 学習メモが見つかりませんでした。<br>
-                <a class="text-link" href="../../study.html">学習メモ一覧へ戻る</a>
+                <a class="text-link" href="./study.html">学習メモ一覧へ戻る</a>
             </div>
         `;
     },

@@ -81,7 +81,7 @@ window.TroubleDetailModule = {
     updateEditLink() {
         if (!this.editLink) return;
 
-        this.editLink.href = `../../trouble-form.html?mode=edit&id=${encodeURIComponent(this.trouble.id)}`;
+        this.editLink.href = `./trouble-form.html?mode=edit&id=${encodeURIComponent(this.trouble.id)}`;
     },
 
     handleDelete() {
@@ -95,7 +95,7 @@ window.TroubleDetailModule = {
 
         alert("削除しました");
 
-        location.href = "../../trouble.html";
+        location.href = "./trouble.html";
     },
 
     deleteTrouble(troubleId) {
@@ -271,7 +271,7 @@ window.TroubleDetailModule = {
         this.container.innerHTML = `
             <div class="empty-card">
                 つまずきログが見つかりませんでした。<br>
-                <a class="text-link" href="../../trouble.html">つまずきログ一覧へ戻る</a>
+                <a class="text-link" href="./trouble.html">つまずきログ一覧へ戻る</a>
             </div>
         `;
     },
