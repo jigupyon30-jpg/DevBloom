@@ -92,7 +92,7 @@ window.TroubleModule = {
         const updatedAt = this.escape(trouble.updatedAt || "");
 
         return `
-            <a class="trouble-card-link" href="../../trouble-detail.html?id=${id}">
+            <a class="trouble-card-link" href="./trouble-detail.html?id=${id}">
                 <article class="trouble-card">
                     <div class="trouble-card__top">
                         <div class="trouble-card__icon">

@@ -150,7 +150,7 @@ window.ProjectFormModule = {
         this.showToast(this.mode === "edit" ? "更新しました✨" : "保存しました✨");
 
         setTimeout(() => {
-            location.href = `../../project-detail.html?id=${encodeURIComponent(project.id)}`;
+            location.href = `./project-detail.html?id=${encodeURIComponent(project.id)}`;
         }, 700);
     },
 
